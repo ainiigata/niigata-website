@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新潟 — 雪と米と海の国</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --snow: #f8f6f0;
+    --rice: #e8d9a0;
+    --sea: #1a3a5c;
+    --sea-mid: #2c5f8a;
+    --sea-light: #7ba7c6;
+    --sake: #c4a882;
+    --earth: #4a3728;
+    --ink: #1c1c1c;
+    --red: #b83232;
+    --mist: rgba(248,246,240,0.85);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--snow);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--sea);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 6vw 10vh;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #0d2438 0%, #1a3a5c 45%, #2c5f8a 100%);
+  }
+
+  /* Wave SVG layers */
+  .wave-layer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    pointer-events: none;
+  }
+
+  /* Snow particles */
+  .snow-container {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .flake {
+    position: absolute;
+    top: -10px;
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+
+  .hero-label {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 0.4em;
+    color: var(--sea-light);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: clamp(64px, 12vw, 140px);
+    line-height: 0.9;
+    color: var(--snow);
+    position: relative;
+    z-index: 2;
+    mix-blend-mode: normal;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--rice);
+    font-size: 0.38em;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    margin-top: 0.6em;
+  }
+
+  .hero-desc {
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: var(--sea-light);
+    line-height: 2;
+    max-width: 480px;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 2;
+    font-weight: 300;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3vh;
+    right: 6vw;
+    color: rgba(255,255,255,0.3);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    writing-mode: vertical-rl;
+    z-index: 2;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,58,92,0.95);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--snow);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rice); }
+
+  /* SECTIONS */
+  section { padding: 10vmin 6vw; }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--sake);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  /* FOUR SEASONS GRID */
+  .seasons {
+    background: var(--ink);
+    color: var(--snow);
+  }
+
+  .seasons .section-title { color: var(--snow); }
+  .seasons .section-tag { color: var(--rice); }
+
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+
+  .season-card {
+    aspect-ratio: 2/3;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .season-card:hover .season-overlay { opacity: 1; }
+  .season-card:hover .season-bg { transform: scale(1.06); }
+
+  .season-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.6s ease;
+  }
+
+  /* Season SVG visuals */
+  .season-spring .season-bg { background: linear-gradient(180deg, #e8c7d4 0%, #f2dde5 50%, #c8e0b4 100%); }
+  .season-summer .season-bg { background: linear-gradient(180deg, #2c5f8a 0%, #1a8a6a 50%, #2d8a44 100%); }
+  .season-autumn .season-bg { background: linear-gradient(180deg, #5a3010 0%, #c46820 40%, #e8a840 100%); }
+  .season-winter .season-bg { background: linear-gradient(180deg, #1a2a40 0%, #2c4a7c 50%, #d8e8f0 100%); }
+
+  .season-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,58,92,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.4s;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .season-name-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--snow);
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    writing-mode: vertical-rl;
+  }
+
+  .season-overlay p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* SVG illustrations inside season cards */
+  .season-illus {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* RICE SECTION */
+  .rice-section {
+    background: var(--snow);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+  }
+
+  .rice-visual {
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rice-text .lead {
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 2;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .stat {
+    border-left: 2px solid var(--sake);
+    padding-left: 1.2rem;
+  }
+
+  .stat-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--earth);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  /* SAKE SECTION */
+  .sake-section {
+    background: var(--earth);
+    color: var(--snow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sake-section .section-title { color: var(--snow); }
+  .sake-section .section-tag { color: var(--sake); }
+
+  .sake-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .sake-card {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .sake-card:hover { background: rgba(255,255,255,0.1); }
+
+  .sake-card-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--sake);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .sake-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    margin-bottom: 0.8rem;
+  }
+
+  .sake-card p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* SEA SECTION */
+  .sea-section {
+    background: var(--sea);
+    color: var(--snow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sea-section .section-title { color: var(--snow); }
+  .sea-section .section-tag { color: var(--sea-light); }
+
+  .fish-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .fish-item {
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .fish-item:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .fish-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--rice);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .fish-name {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* LANDSCAPE SECTION */
+  .landscape-section {
+    background: var(--snow);
+    padding-bottom: 0;
+  }
+
+  .spots-list {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .spot {
+    padding: 3rem;
+    background: white;
+    border: 0.5px solid #eee;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .spot:hover { background: #faf9f5; }
+
+  .spot-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: #e8e0d4;
+    position: absolute;
+    top: -1rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .spot h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .spot-en {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--sake);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .spot p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #666;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 4rem 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--snow);
+  }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    .seasons-grid { grid-template-columns: repeat(2, 1fr); }
+    .rice-section { grid-template-columns: 1fr; }
+    .sake-cards { grid-template-columns: 1fr; }
+    .fish-grid { grid-template-columns: repeat(3, 1fr); }
+    .spots-list { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">新潟</a>
+  <ul class="nav-links">
+    <li><a href="#seasons">四季</a></li>
+    <li><a href="#rice">米・食</a></li>
+    <li><a href="#sake">酒</a></li>
+    <li><a href="#sea">海の幸</a></li>
+    <li><a href="#landscape">景色</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Snow particles -->
+  <div class="snow-container" id="snow"></div>
+
+  <!-- Wave -->
+  <svg class="wave-layer" style="height:180px" viewBox="0 0 1440 180" preserveAspectRatio="none">
+    <path d="M0,120 C240,160 480,60 720,100 C960,140 1200,60 1440,90 L1440,180 L0,180Z" fill="rgba(248,246,240,0.04)"/>
+    <path d="M0,140 C360,100 720,160 1080,120 C1260,100 1380,130 1440,140 L1440,180 L0,180Z" fill="rgba(248,246,240,0.07)"/>
+  </svg>
+
+  <p class="hero-label">Niigata, Japan</p>
+  <h1 class="hero-title">
+    新潟
+    <span>雪と米と海の国</span>
+  </h1>
+  <p class="hero-desc">
+    日本海に面し、豊かな雪解け水が大地を潤す。<br>
+    コシヒカリの故郷、越後の酒蔵、荒波が育む海の幸。<br>
+    四季それぞれに深い表情を持つ、豊饒の地。
+  </p>
+
+  <span class="scroll-hint">SCROLL DOWN</span>
+</section>
+
+<!-- SEASONS -->
+<section class="seasons" id="seasons">
+  <p class="section-tag reveal">The Four Seasons</p>
+  <h2 class="section-title reveal">四季の新潟</h2>
+  <p style="color:rgba(255,255,255,0.55); max-width:520px; line-height:2; font-size:15px;" class="reveal">
+    同じ土地が、季節ごとにまったく異なる顔を見せる。<br>
+    それが新潟の奥深さであり、何度も訪れたくなる理由だ。
+  </p>
+
+  <div class="seasons-grid reveal">
+    <!-- Spring -->
+    <div class="season-card season-spring">
+      <div class="season-bg"></div>
+      <div class="season-illus">
+        <svg width="140" height="200" viewBox="0 0 140 200">
+          <!-- Cherry blossom tree -->
+          <line x1="70" y1="200" x2="70" y2="100" stroke="#a06060" stroke-width="5"/>
+          <line x1="70" y1="140" x2="40" y2="110" stroke="#a06060" stroke-width="3"/>
+          <line x1="70" y1="130" x2="100" y2="105" stroke="#a06060" stroke-width="3"/>
+          <circle cx="55" cy="80" r="32" fill="#f2a8bc" opacity="0.85"/>
+          <circle cx="80" cy="65" r="28" fill="#f5bece" opacity="0.85"/>
+          <circle cx="95" cy="85" r="24" fill="#f2a8bc" opacity="0.85"/>
+          <circle cx="62" cy="60" r="20" fill="#fce8ef" opacity="0.85"/>
+          <!-- petals -->
+          <circle cx="30" cy="60" r="4" fill="#f5bece" opacity="0.7"/>
+          <circle cx="110" cy="90" r="3" fill="#f2a8bc" opacity="0.7"/>
+          <circle cx="45" cy="30" r="3" fill="#fce8ef" opacity="0.7"/>
+          <circle cx="100" cy="40" r="4" fill="#f5bece" opacity="0.6"/>
+        </svg>
+      </div>
+      <span class="season-name-jp">春</span>
+      <div class="season-overlay">
+        <p>越後の春は桜前線とともに訪れる。弥彦山の山桜、高田城址の夜桜は全国屈指の名所。雪解けの水が田んぼに注がれ、水田の季節が始まる。</p>
+      </div>
+    </div>
+
+    <!-- Summer -->
+    <div class="season-card season-summer">
+      <div class="season-bg"></div>
+      <div class="season-illus">
+        <svg width="140" height="200" viewBox="0 0 140 200">
+          <!-- Sun -->
+          <circle cx="70" cy="55" r="28" fill="#ffe066" opacity="0.9"/>
+          <line x1="70" y1="15" x2="70" y2="5" stroke="#ffe066" stroke-width="2.5"/>
+          <line x1="70" y1="95" x2="70" y2="105" stroke="#ffe066" stroke-width="2.5"/>
+          <line x1="30" y1="55" x2="20" y2="55" stroke="#ffe066" stroke-width="2.5"/>
+          <line x1="110" y1="55" x2="120" y2="55" stroke="#ffe066" stroke-width="2.5"/>
+          <line x1="42" y1="27" x2="35" y2="20" stroke="#ffe066" stroke-width="2.5"/>
+          <line x1="98" y1="83" x2="105" y2="90" stroke="#ffe066" stroke-width="2.5"/>
+          <!-- Rice paddy waves -->
+          <path d="M10,140 Q35,125 60,140 Q85,155 110,140 Q125,130 140,140" fill="none" stroke="#6dc07c" stroke-width="3"/>
+          <path d="M10,160 Q35,145 60,160 Q85,175 110,160 Q125,150 140,160" fill="none" stroke="#5aad6a" stroke-width="3"/>
+          <path d="M10,180 Q35,165 60,180 Q85,195 110,180 Q125,170 140,180" fill="none" stroke="#4a9a5a" stroke-width="3"/>
+        </svg>
+      </div>
+      <span class="season-name-jp">夏</span>
+      <div class="season-overlay">
+        <p>緑の水田が広がり、日本海の海岸線に海水浴客が集う。長岡の大花火大会は日本三大花火のひとつ。濃い緑と青空が織りなす夏の越後路。</p>
+      </div>
+    </div>
+
+    <!-- Autumn -->
+    <div class="season-card season-autumn">
+      <div class="season-bg"></div>
+      <div class="season-illus">
+        <svg width="140" height="200" viewBox="0 0 140 200">
+          <!-- Golden rice field -->
+          <rect x="0" y="130" width="140" height="70" fill="#c46820" opacity="0.5"/>
+          <!-- Rice stalks -->
+          <line x1="25" y1="200" x2="28" y2="120" stroke="#b87820" stroke-width="2"/>
+          <ellipse cx="28" cy="115" rx="6" ry="12" fill="#d4a030" transform="rotate(-15,28,115)"/>
+          <line x1="50" y1="200" x2="52" y2="115" stroke="#b87820" stroke-width="2"/>
+          <ellipse cx="52" cy="110" rx="6" ry="12" fill="#c89020" transform="rotate(10,52,110)"/>
+          <line x1="75" y1="200" x2="76" y2="118" stroke="#b87820" stroke-width="2"/>
+          <ellipse cx="76" cy="113" rx="6" ry="12" fill="#d4a030" transform="rotate(-8,76,113)"/>
+          <line x1="100" y1="200" x2="101" y2="116" stroke="#b87820" stroke-width="2"/>
+          <ellipse cx="101" cy="111" rx="6" ry="12" fill="#c89020" transform="rotate(12,101,111)"/>
+          <line x1="120" y1="200" x2="122" y2="120" stroke="#b87820" stroke-width="2"/>
+          <ellipse cx="122" cy="115" rx="6" ry="12" fill="#d4a030" transform="rotate(-5,122,115)"/>
+          <!-- Maple leaves -->
+          <circle cx="50" cy="55" r="26" fill="#c45020" opacity="0.9"/>
+          <circle cx="80" cy="45" r="22" fill="#e06820" opacity="0.85"/>
+          <circle cx="35" cy="65" r="18" fill="#a83818" opacity="0.8"/>
+          <circle cx="95" cy="65" r="20" fill="#c45020" opacity="0.8"/>
+        </svg>
+      </div>
+      <span class="season-name-jp">秋</span>
+      <div class="season-overlay">
+        <p>黄金色の水田が刈り取られる収穫の季節。十日町の棚田や清津峡の紅葉は息を呑む美しさ。新米コシヒカリの炊き立ての香りが家々に漂う。</p>
+      </div>
+    </div>
+
+    <!-- Winter -->
+    <div class="season-card season-winter">
+      <div class="season-bg"></div>
+      <div class="season-illus">
+        <svg width="140" height="200" viewBox="0 0 140 200">
+          <!-- Snow mountains -->
+          <polygon points="0,160 50,60 100,140 140,70 140,200 0,200" fill="white" opacity="0.15"/>
+          <polygon points="10,160 60,75 105,145 140,80 140,200 0,200" fill="white" opacity="0.2"/>
+          <!-- Snowflakes -->
+          <g opacity="0.8">
+            <line x1="25" y1="40" x2="25" y2="20" stroke="white" stroke-width="1.5"/>
+            <line x1="15" y1="30" x2="35" y2="30" stroke="white" stroke-width="1.5"/>
+            <line x1="18" y1="23" x2="32" y2="37" stroke="white" stroke-width="1.5"/>
+            <line x1="32" y1="23" x2="18" y2="37" stroke="white" stroke-width="1.5"/>
+          </g>
+          <g opacity="0.7">
+            <line x1="105" y1="35" x2="105" y2="15" stroke="white" stroke-width="1.5"/>
+            <line x1="95" y1="25" x2="115" y2="25" stroke="white" stroke-width="1.5"/>
+            <line x1="98" y1="18" x2="112" y2="32" stroke="white" stroke-width="1.5"/>
+            <line x1="112" y1="18" x2="98" y2="32" stroke="white" stroke-width="1.5"/>
+          </g>
+          <g opacity="0.5">
+            <line x1="65" y1="20" x2="65" y2="8" stroke="white" stroke-width="1.2"/>
+            <line x1="59" y1="14" x2="71" y2="14" stroke="white" stroke-width="1.2"/>
+          </g>
+          <!-- Snow ground -->
+          <ellipse cx="70" cy="185" rx="70" ry="15" fill="white" opacity="0.25"/>
+        </svg>
+      </div>
+      <span class="season-name-jp">冬</span>
+      <div class="season-overlay">
+        <p>日本有数の豪雪地帯。苗場・湯沢・妙高など世界レベルのスキーリゾートが集まる。温泉と地酒で温まる越後の冬は、また格別の風情がある。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RICE -->
+<section class="rice-section" id="rice">
+  <div class="rice-visual reveal">
+    <svg width="100%" viewBox="0 0 400 400">
+      <!-- Bowl of rice -->
+      <ellipse cx="200" cy="280" rx="150" ry="30" fill="#d4c090" opacity="0.4"/>
+      <path d="M50,220 Q50,330 200,340 Q350,330 350,220 Q350,160 200,150 Q50,160 50,220Z" fill="#f0e8d0"/>
+      <path d="M50,220 Q50,180 200,170 Q350,180 350,220" fill="none" stroke="#c8b070" stroke-width="1.5"/>
+      <!-- Rice grains on top -->
+      <ellipse cx="175" cy="195" rx="8" ry="4" fill="white" transform="rotate(-20,175,195)"/>
+      <ellipse cx="200" cy="188" rx="8" ry="4" fill="white" transform="rotate(5,200,188)"/>
+      <ellipse cx="225" cy="193" rx="8" ry="4" fill="white" transform="rotate(15,225,193)"/>
+      <ellipse cx="160" cy="205" rx="7" ry="3.5" fill="#f8f4e8" transform="rotate(-10,160,205)"/>
+      <ellipse cx="185" cy="200" rx="7" ry="3.5" fill="white" transform="rotate(8,185,200)"/>
+      <ellipse cx="212" cy="200" rx="7" ry="3.5" fill="#f8f4e8" transform="rotate(-5,212,200)"/>
+      <ellipse cx="238" cy="205" rx="7" ry="3.5" fill="white" transform="rotate(20,238,205)"/>
+      <ellipse cx="170" cy="215" rx="7" ry="3.5" fill="white" transform="rotate(-15,170,215)"/>
+      <ellipse cx="200" cy="210" rx="7" ry="3.5" fill="#f8f4e8" transform="rotate(3,200,210)"/>
+      <ellipse cx="230" cy="215" rx="7" ry="3.5" fill="white" transform="rotate(12,230,215)"/>
+      <!-- Steam -->
+      <path d="M160,140 Q155,120 165,100 Q175,80 165,60" fill="none" stroke="#d4c090" stroke-width="2" opacity="0.5" stroke-dasharray="4,4"/>
+      <path d="M200,135 Q195,112 205,90 Q215,68 205,48" fill="none" stroke="#d4c090" stroke-width="2" opacity="0.5" stroke-dasharray="4,4"/>
+      <path d="M240,140 Q245,120 235,100 Q225,80 235,60" fill="none" stroke="#d4c090" stroke-width="2" opacity="0.5" stroke-dasharray="4,4"/>
+      <!-- Bowl base -->
+      <ellipse cx="200" cy="340" rx="80" ry="12" fill="#c8b070" opacity="0.5"/>
+      <!-- Water ripple / paddy -->
+      <ellipse cx="200" cy="80" rx="120" ry="25" fill="#90c4a0" opacity="0.25"/>
+      <ellipse cx="200" cy="80" rx="90" ry="18" fill="#78b088" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <div class="rice-text reveal">
+    <p class="section-tag">Rice & Food Culture</p>
+    <h2 class="section-title">米どころ<br>越後</h2>
+    <p class="lead">
+      「コシヒカリ」発祥の地、新潟。
+      魚沼の雪解け水と昼夜の寒暖差が、
+      日本一と称されるお米を育む。
+      その米から生まれる料理と酒文化は、
+      新潟の誇りそのものだ。
+    </p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">1位</div>
+        <div class="stat-label">コシヒカリ生産量<br>全国ランキング</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">93</div>
+        <div class="stat-label">蔵元数<br>（全国最多水準）</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">約5℃</div>
+        <div class="stat-label">夏の昼夜温度差<br>魚沼地方</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAKE -->
+<section class="sake-section" id="sake">
+  <p class="section-tag reveal">Sake Brewing Heritage</p>
+  <h2 class="section-title reveal">越後の酒</h2>
+  <p style="color:rgba(255,255,255,0.6); max-width:520px; line-height:2; font-size:15px;" class="reveal">
+    良質な米と、清冽な雪解け水。この二つが揃う新潟は、淡麗辛口を代表する日本有数の酒どころ。
+    全国に名立たる銘柄が軒を連ねる。
+  </p>
+
+  <div class="sake-cards reveal">
+    <div class="sake-card">
+      <div class="sake-card-num">01</div>
+      <h3>久保田</h3>
+      <p>朝日酒造が醸す「萬寿」は吟醸酒の最高峰のひとつ。繊細でふくよかな味わいが世界中の愛飲家を魅了する。</p>
+    </div>
+    <div class="sake-card">
+      <div class="sake-card-num">02</div>
+      <h3>八海山</h3>
+      <p>魚沼の霊峰・八海山の伏流水で仕込まれる名酒。すっきりとした淡麗辛口は新潟清酒の象徴的存在。</p>
+    </div>
+    <div class="sake-card">
+      <div class="sake-card-num">03</div>
+      <h3>越乃寒梅</h3>
+      <p>昭和の吟醸酒ブームをけん引した伝説の一本。「幻の酒」として全国の日本酒ファンに愛され続ける。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEA -->
+<section class="sea-section" id="sea">
+  <p class="section-tag reveal">Bounty of the Sea</p>
+  <h2 class="section-title reveal">日本海の幸</h2>
+  <p style="color:rgba(255,255,255,0.55); max-width:560px; line-height:2; font-size:15px;" class="reveal">
+    厳しい冬の日本海が育む魚介は、深い旨みと脂のりが特徴。
+    冬から春にかけて旬を迎える魚たちが、新潟の食卓を豊かに彩る。
+  </p>
+
+  <div class="fish-grid reveal">
+    <div class="fish-item">
+      <span class="fish-kanji">鮭</span>
+      <span class="fish-name">サーモン</span>
+    </div>
+    <div class="fish-item">
+      <span class="fish-kanji">蟹</span>
+      <span class="fish-name">ズワイガニ</span>
+    </div>
+    <div class="fish-item">
+      <span class="fish-kanji">鱈</span>
+      <span class="fish-name">タラ</span>
+    </div>
+    <div class="fish-item">
+      <span class="fish-kanji">鰤</span>
+      <span class="fish-name">ブリ</span>
+    </div>
+    <div class="fish-item">
+      <span class="fish-kanji">烏賊</span>
+      <span class="fish-name">イカ</span>
+    </div>
+    <div class="fish-item">
+      <span class="fish-kanji">海老</span>
+      <span class="fish-name">甘エビ</span>
+    </div>
+  </div>
+
+  <!-- Wave decoration -->
+  <svg style="display:block; margin-top:4rem;" width="100%" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C240,50 480,10 720,30 C960,50 1200,10 1440,30 L1440,60 L0,60Z" fill="rgba(248,246,240,0.05)"/>
+  </svg>
+</section>
+
+<!-- LANDSCAPE -->
+<section class="landscape-section" id="landscape">
+  <p class="section-tag reveal">Must-Visit Destinations</p>
+  <h2 class="section-title reveal">絶景スポット</h2>
+
+  <div class="spots-list reveal">
+    <div class="spot">
+      <span class="spot-num">01</span>
+      <span class="spot-en">Kiyotsu Gorge</span>
+      <h3>清津峡</h3>
+      <p>日本三大渓谷のひとつ。トンネルの先に広がる鏡面の絶景は、世界中から写真家が訪れる名所となった。現代アートと自然が融合した唯一無二の体験。</p>
+    </div>
+    <div class="spot">
+      <span class="spot-num">02</span>
+      <span class="spot-en">Echigo-Tsumari</span>
+      <h3>越後妻有</h3>
+      <p>棚田と里山に点在する世界最大級の野外アートフェスティバル「大地の芸術祭」の舞台。自然・アート・人が交わる感動的な風景が広がる。</p>
+    </div>
+    <div class="spot">
+      <span class="spot-num">03</span>
+      <span class="spot-en">Yahiko Shrine</span>
+      <h3>弥彦神社</h3>
+      <p>越後一宮として2000年以上の歴史を誇る古社。弥彦山ロープウェイからの眺めと春の桜、秋の紅葉は格別の美しさを誇る。</p>
+    </div>
+    <div class="spot">
+      <span class="spot-num">04</span>
+      <span class="spot-en">Naeba / Yuzawa</span>
+      <h3>苗場・湯沢</h3>
+      <p>世界レベルのパウダースノーで知られるスキーリゾート。温泉と組み合わせた「スキー＆温泉」体験は冬の新潟の最大の魅力のひとつ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">新潟</div>
+  <div style="text-align:center;">
+    <p>雪と米と海と酒　—　越後の国</p>
+    <p style="margin-top:0.5rem; font-size:11px; opacity:0.5;">Niigata Prefecture, Japan</p>
+  </div>
+  <div style="text-align:right;">
+    <p>36°N, 138°E</p>
+    <p style="margin-top:0.5rem; font-size:11px; opacity:0.5;">Sea of Japan Coast</p>
+  </div>
+</footer>
+
+<script>
+// Snow particles
+const snowContainer = document.getElementById('snow');
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement('div');
+  f.className = 'flake';
+  const size = Math.random() * 3 + 2;
+  f.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${size}px;
+    height: ${size}px;
+    opacity: ${Math.random() * 0.5 + 0.2};
+    animation-duration: ${Math.random() * 8 + 6}s;
+    animation-delay: ${Math.random() * 10}s;
+  `;
+  snowContainer.appendChild(f);
+}
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
